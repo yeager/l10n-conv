@@ -2,12 +2,12 @@
 
 Translations for **l10n-conv** are managed via **Transifex**:
 
-👉 https://www.transifex.com/danielnylander/l10n-conv/
+👉 https://www.danielnylander.se/translations
 
 ## How to contribute translations
 
 1. Create a free account on [Transifex](https://www.transifex.com/)
-2. Join the [l10n-conv project](https://www.transifex.com/danielnylander/l10n-conv/)
+2. Join the [l10n-conv project](https://www.danielnylander.se/translations)
 3. Translate strings in the web editor
 4. Translations are automatically synced to this repository via CI
 
