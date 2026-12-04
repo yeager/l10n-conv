@@ -81,7 +81,7 @@ def _show_about(ctx, param, value):
     click.echo(f"{_('License')}:    GPL-3.0-or-later")
     click.echo(f"{_('Website')}:    https://github.com/yeager/l10n-conv")
     click.echo(f"{_('PyPI')}:       https://pypi.org/project/l10n-conv/")
-    click.echo(f"{_('Translate')}:  https://app.transifex.com/danielnylander/l10n-conv/")
+    click.echo(f"{_('Translate')}:  https://www.danielnylander.se/translations")
     ctx.exit()
 
 
