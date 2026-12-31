@@ -103,6 +103,31 @@ class TestAndroidXmlFormat:
 
 
 class TestStringsFormat:
+    def test_read_escapes(self):
+        fmt = get_format("strings")()
+        (entry,) = fmt.read_string(
+            r'/* Greeting */ "Say \"Hi\"" = "你好\n\U3053\U3093\UD83D\UDE00\t\\n";'
+        ).entries
+        assert entry.key == entry.source == 'Say "Hi"'
+        assert entry.target == "你好\nこん😀\t\\n"
+        assert entry.comment == "Greeting"
+
+    def test_unknown_escape_and_unpaired_surrogate_stay_literal(self):
+        fmt = get_format("strings")()
+        cat = fmt.read_string(r'"key" = "\q \UD800";')
+        assert cat.entries[0].target == r"\q \UD800"
+        assert fmt.read_string(fmt.write_string(cat)).entries[0].target == r"\q \UD800"
+
+    def test_write_escapes_once(self):
+        fmt = get_format("strings")()
+        key = 'File "%@"'
+        target = 'Type "OK"\r\n\tC:\\docs\\'
+        cat = TranslationCatalog(entries=[TranslationEntry(key=key, source=key, target=target)])
+        text = fmt.write_string(cat)
+        assert text.strip() == r'"File \"%@\"" = "Type \"OK\"\r\n\tC:\\docs\\";'
+        (restored,) = fmt.read_string(text).entries
+        assert (restored.key, restored.target) == (key, target)
+
     def test_roundtrip(self, sample_catalog, tmp_dir):
         path = os.path.join(tmp_dir, "Localizable.strings")
         fmt = get_format("strings")()
